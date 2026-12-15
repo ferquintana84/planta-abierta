@@ -1,0 +1,44 @@
+# Calendario de periodos horarios, seis periodos, Península.
+# Franjas en hora oficial local, [inicio, fin).
+version: 1
+fuente:
+  documento: "Circular 3/2020 de la CNMC, artículo 7"
+  ambito: peninsula
+  periodos: 6
+zona: Europe/Madrid
+festivos: regulados/2026/festivos.yaml#periodos_tarifarios
+temporadas:
+  alta: [1, 2, 7, 12]
+  media_alta: [3, 11]
+  media: [6, 8, 9]
+  baja: [4, 5, 10]
+laborable:                          # lunes a viernes no festivos
+  alta:
+    - {inicio: 0,  fin: 8,  periodo: P6}
+    - {inicio: 8,  fin: 9,  periodo: P2}
+    - {inicio: 9,  fin: 14, periodo: P1}
+    - {inicio: 14, fin: 18, periodo: P2}
+    - {inicio: 18, fin: 22, periodo: P1}
+    - {inicio: 22, fin: 24, periodo: P2}
+  media_alta:
+    - {inicio: 0,  fin: 8,  periodo: P6}
+    - {inicio: 8,  fin: 9,  periodo: P3}
+    - {inicio: 9,  fin: 14, periodo: P2}
+    - {inicio: 14, fin: 18, periodo: P3}
+    - {inicio: 18, fin: 22, periodo: P2}
+    - {inicio: 22, fin: 24, periodo: P3}
+  media:
+    - {inicio: 0,  fin: 8,  periodo: P6}
+    - {inicio: 8,  fin: 9,  periodo: P4}
+    - {inicio: 9,  fin: 14, periodo: P3}
+    - {inicio: 14, fin: 18, periodo: P4}
+    - {inicio: 18, fin: 22, periodo: P3}
+    - {inicio: 22, fin: 24, periodo: P4}
+  baja:
+    - {inicio: 0,  fin: 8,  periodo: P6}
+    - {inicio: 8,  fin: 9,  periodo: P5}
+    - {inicio: 9,  fin: 14, periodo: P4}
+    - {inicio: 14, fin: 18, periodo: P5}
+    - {inicio: 18, fin: 22, periodo: P4}
+    - {inicio: 22, fin: 24, periodo: P5}
+no_laborable: P6                    # sábados, domingos y fechas de la lista de festivos tarifarios

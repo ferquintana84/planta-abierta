@@ -1,0 +1,9 @@
+# Finales de línea fijos: las huellas sha256 del proyecto son de los bytes de cada archivo
+# y tienen que coincidir en cualquier clon, también en Windows con core.autocrlf=true.
+
+# Todo lo que git detecta como texto se guarda y se saca con LF, sin importar la configuración del clon.
+* text=auto eol=lf
+
+# Datos de prueba (originales de OMIE con CRLF, sus derivados y sus FUENTE.md): git no los convierte nunca,
+# quedan byte a byte como se versionaron. Cualquier original externo que se sume a esta carpeta queda protegido.
+tests/energia/datos/** -text

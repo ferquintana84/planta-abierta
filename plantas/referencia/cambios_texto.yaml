@@ -1,0 +1,15 @@
+# Cambios de solo texto en la planta de referencia, después de una línea de base.
+# Cada paso pasa de una huella a otra (8 caracteres del sha256 del archivo). huella_valores es la del
+# contenido sin el texto de las notas de fuente y supuesto (energia/huella_planta.py), calculada sobre
+# el archivo viejo: el código la recalcula sobre el actual y frena si no coincide.
+# Lo usan los indicadores y la fase 1 para comparar contra la v1 sin recalcularla.
+version: 1
+
+cambios:
+  - archivo: equipos.yaml
+    huella_vieja: "8ebaec4a"
+    huella_nueva: "89b6ae34"
+    huella_valores: "81b1a834"
+    fecha: 2026-12-09
+    campos: [calibracion.fuente.produccion_anual_t]
+    porque: "La fuente nombraba a una empresa real; se reemplaza por una descripción genérica antes de publicar el repositorio. Ningún valor cambia."

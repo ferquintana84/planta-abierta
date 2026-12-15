@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usás este software, citalo con estos datos."
+type: software
+title: "Planta Abierta"
+abstract: "Energía en una planta industrial con datos abiertos. El código calcula y verifica, el modelo explica, la persona decide."
+authors:
+  - family-names: "Quintana Agüero"
+    given-names: "Fernando"
+license: Apache-2.0
+repository-code: "https://github.com/ferquintana84/planta-abierta"

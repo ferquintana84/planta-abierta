@@ -1,0 +1,17 @@
+# Festivos de 2026: dos listas con usos distintos.
+# Las fechas van entre comillas, en formato ISO.
+version: 1
+anio: 2026
+fuente:
+  documento: "Resolución de 17 de octubre de 2025, de la Dirección General de Trabajo"
+  boe: "BOE núm. 259, de 28 de octubre de 2025"
+  id: BOE-A-2025-21667
+  estado: pendiente de contraste en boe.es
+periodos_tarifarios:
+  criterio: "Circular 3/2020 CNMC: festivos nacionales de fecha fija, sin los sustituibles, más el 6 de enero"
+  fechas: ["2026-01-01", "2026-01-06", "2026-05-01", "2026-08-15", "2026-10-12", "2026-12-08", "2026-12-25"]
+  notas: "Viernes Santo excluido (sin fecha fija). 1 nov y 6 dic caen en domingo."
+produccion:
+  criterio: "fiestas comunes a todo el país con fecha; el código cuenta solo las que caen en días del escenario; sin autonómicas ni locales"
+  fechas: ["2026-01-01", "2026-01-06", "2026-04-03", "2026-05-01", "2026-08-15", "2026-10-12", "2026-12-08", "2026-12-25"]
+  notas: "15 ago cae en sábado: cuenta solo en el escenario de lunes a sábado."

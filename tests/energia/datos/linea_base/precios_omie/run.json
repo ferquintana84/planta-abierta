@@ -1,0 +1,35 @@
+{
+  "linea": "energia",
+  "nombre": "precios_omie",
+  "carpeta": "runs/energia/2026-11-27_10-41-59_precios_omie",
+  "version_codigo": {
+    "commit": "ab380d615288f3f11d8f611a08040c04e6b3272d",
+    "cambios_sin_commitear": true
+  },
+  "inicio": "2026-11-27T10:41:59+01:00",
+  "fin": "2026-11-27T10:42:03+01:00",
+  "estado": "terminada",
+  "entrada": {
+    "fuente": "omie",
+    "fichero": "marginalpdbc",
+    "zona": "ES",
+    "desde": "2026-11-16",
+    "hasta": "2026-11-22"
+  },
+  "huella_entrada": "abd769ad",
+  "tope_usd": null,
+  "prompts": {},
+  "modelos": [],
+  "tokens": {
+    "entrada": 0,
+    "salida": 0,
+    "cache_lectura": 0,
+    "cache_escritura_5m": 0,
+    "cache_escritura_1h": 0
+  },
+  "costo_total": 0.0,
+  "pasos": 15,
+  "decision": "672 cuartos de hora del 2026-11-16 al 2026-11-22, zona España; entrada del gráfico del paso 03",
+  "error": null,
+  "avisos": []
+}

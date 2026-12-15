@@ -1,0 +1,20 @@
+# Secretos
+.env
+
+# Entorno virtual
+.venv/
+
+# Salidas de ejecuciones
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema
+.DS_Store
+
+# Claude Code: configuración e instrucciones personales locales
+.claude/settings.local.json
+CLAUDE.local.md

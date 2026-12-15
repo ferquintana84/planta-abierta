@@ -1,0 +1,20 @@
+# Calendario de producción de la planta de referencia.
+# Las horas van entre comillas: sin comillas, YAML lee 14:00 como el número 840.
+version: 1
+anio: 2026
+zona: Europe/Madrid
+festivos_produccion: regulados/2026/festivos.yaml#produccion
+escenario_base: lunes_a_viernes     # fija la energía anual de las cargas que siguen a la producción
+escenarios:
+  lunes_a_viernes:
+    dias: [lun, mar, mie, jue, vie]
+    turnos:
+      - {inicio: "06:00", fin: "14:00"}
+      - {inicio: "14:00", fin: "22:00"}
+  lunes_a_sabado:
+    dias: [lun, mar, mie, jue, vie, sab]
+    turnos:
+      - {inicio: "06:00", fin: "14:00"}
+      - {inicio: "14:00", fin: "22:00"}
+supuesto:
+  festivos_sin_autonomicos_ni_locales: "planta sin ubicación definida: solo fiestas comunes a todo el país"

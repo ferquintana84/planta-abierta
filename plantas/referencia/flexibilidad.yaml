@@ -1,0 +1,57 @@
+# Flexibilidad de las cargas que se mueven (se_mueve: true en equipos.yaml), para los planes de la fase 1.
+# No forma parte del contrato de entrada de la línea de base ni de sus huellas (como etiquetas.yaml):
+# cambiarlo no cambia la v1. Su huella queda en el informe de cada ejecución planes_fase_1.
+# Cada campo numérico está en "supuesto" (con su nota) o en "fuente", o en los dos.
+# "pendiente" marca lo que falta confirmar.
+version: 1
+
+equipos:
+  camara_recepcion_carne:
+    subida_corte_c_h: 1.0             # °C por hora de corte, peor caso
+    temperatura_minima_c: 0           # piso del preenfriamiento
+    fraccion_preenfriamiento: 1.0     # potencia en preenfriamiento / potencia_kw
+    fraccion_corte: 0.15              # consumo residual en corte / potencia_kw
+    penalizacion_energia_pct: 5       # energía extra sobre la que se mueve
+    supuesto:
+      subida_corte_c_h: "conservador frente a la evidencia publicada: menos de 4 °C en 8 h con la refrigeración cortada en almacenes frigoríficos (Instituto Internacional del Frío, documento fundacional 3.6) y una subida de 1,5 °F en un evento de respuesta a la demanda (Lawrence Berkeley National Laboratory, DRQAT-RW, 2015); sin dato para cámaras de carne refrigerada"
+      fraccion_preenfriamiento: "potencia nominal de la cámara, techo físico"
+      fraccion_corte: "consumo residual en corte (ventiladores, luz, resistencias de puerta); sin fuente, elegido alto por conservador"
+    fuente:
+      temperatura_minima_c: "punto de congelación inicial de la carne fresca: −1,7 °C vacuno, −2,2 °C cerdo (tabla de propiedades térmicas de alimentos, datos de ASHRAE)"
+      penalizacion_energia_pct: "bajar 1 °C la temperatura de evaporación sube el costo de funcionamiento entre 2 y 4 % (guía de eficiencia energética para el sector de alimentos y bebidas, refrigeración); 5 % cubre el preenfriamiento de 1 °C con margen"
+    pendiente: [subida_corte_c_h, fraccion_corte]
+
+  camara_masas:
+    subida_corte_c_h: 1.0
+    temperatura_minima_c: 0
+    fraccion_preenfriamiento: 1.0
+    fraccion_corte: 0.15
+    penalizacion_energia_pct: 5
+    supuesto:
+      subida_corte_c_h: "conservador frente a la evidencia publicada: menos de 4 °C en 8 h con la refrigeración cortada en almacenes frigoríficos (Instituto Internacional del Frío, documento fundacional 3.6) y una subida de 1,5 °F en un evento de respuesta a la demanda (Lawrence Berkeley National Laboratory, DRQAT-RW, 2015); sin dato para cámaras de carne refrigerada"
+      fraccion_preenfriamiento: "potencia nominal de la cámara, techo físico"
+      fraccion_corte: "consumo residual en corte (ventiladores, luz, resistencias de puerta); sin fuente, elegido alto por conservador"
+    fuente:
+      temperatura_minima_c: "punto de congelación inicial de la carne fresca: −1,7 °C vacuno, −2,2 °C cerdo (tabla de propiedades térmicas de alimentos, datos de ASHRAE)"
+      penalizacion_energia_pct: "bajar 1 °C la temperatura de evaporación sube el costo de funcionamiento entre 2 y 4 % (guía de eficiencia energética para el sector de alimentos y bebidas, refrigeración); 5 % cubre el preenfriamiento de 1 °C con margen"
+    pendiente: [subida_corte_c_h, fraccion_corte]
+
+  camara_frescos:
+    subida_corte_c_h: 1.0
+    temperatura_minima_c: 0
+    fraccion_preenfriamiento: 1.0
+    fraccion_corte: 0.15
+    penalizacion_energia_pct: 5
+    supuesto:
+      subida_corte_c_h: "conservador frente a la evidencia publicada: menos de 4 °C en 8 h con la refrigeración cortada en almacenes frigoríficos (Instituto Internacional del Frío, documento fundacional 3.6) y una subida de 1,5 °F en un evento de respuesta a la demanda (Lawrence Berkeley National Laboratory, DRQAT-RW, 2015); sin dato para cámaras de carne refrigerada"
+      fraccion_preenfriamiento: "potencia nominal de la cámara, techo físico"
+      fraccion_corte: "consumo residual en corte (ventiladores, luz, resistencias de puerta); sin fuente, elegido alto por conservador"
+    fuente:
+      temperatura_minima_c: "punto de congelación inicial de la carne fresca: −1,7 °C vacuno, −2,2 °C cerdo (tabla de propiedades térmicas de alimentos, datos de ASHRAE)"
+      penalizacion_energia_pct: "bajar 1 °C la temperatura de evaporación sube el costo de funcionamiento entre 2 y 4 % (guía de eficiencia energética para el sector de alimentos y bebidas, refrigeración); 5 % cubre el preenfriamiento de 1 °C con margen"
+    pendiente: [subida_corte_c_h, fraccion_corte]
+
+  carretillas:
+    horas_max_espera_carga_h: 0       # batería de plomo: la carga empieza al terminar el último turno
+    fuente:
+      horas_max_espera_carga_h: "EnerSys, manuales de baterías de tracción de plomo (Hawker Perfect Plus, PzS/PzB): las baterías descargadas tienen que recargarse inmediatamente y no pueden quedar descargadas, también las parcialmente descargadas"

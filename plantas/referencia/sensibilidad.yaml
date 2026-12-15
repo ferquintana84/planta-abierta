@@ -1,0 +1,82 @@
+# Escenarios de la sensibilidad de la fase 1 (energia/sensibilidad.py, ver docs/energia/sensibilidad.md).
+# Responden cuánto vale cada hora de corte validada: no describen la planta de referencia ni la cambian.
+# Los cambios se aplican en memoria sobre equipos.yaml y flexibilidad.yaml. No forma parte de las huellas de la
+# línea de base; su huella queda en el informe de cada ejecución sensibilidad_fase_1.
+# Cada campo numérico está en "supuesto" (con su nota) o en "fuente", o en los dos.
+version: 1
+base:
+  flexibilidad: flexibilidad.yaml
+  huella: "b013d847"                  # si flexibilidad.yaml cambia, hay que revisar los escenarios
+
+escenarios:
+  base:
+    descripcion: "fase 1, sin cambios"
+
+  corte_2h:
+    descripcion: "las cámaras tardan 2 h en subir 1 °C con el frío cortado"
+    camaras:
+      subida_corte_c_h: 0.5
+      horas_max_corte_h: 2
+    horas_esperadas_h: 2
+    supuesto:
+      subida_corte_c_h: "la evidencia que cita flexibilidad.yaml (menos de 4 °C en 8 h con la refrigeración cortada, en almacenes frigoríficos) equivale a menos de 0,5 °C/h de promedio y respalda el orden de magnitud; no es de cámaras de carne refrigerada, así que falta medirlo"
+      horas_max_corte_h: "igual al tope de la planta de referencia (equipos.yaml)"
+      horas_esperadas_h: "control: si las cámaras no dan estas horas, el código frena"
+
+  corte_3h:
+    descripcion: "las cámaras tardan 3 h en subir 1 °C con el frío cortado"
+    camaras:
+      subida_corte_c_h: 0.33
+      horas_max_corte_h: 3
+    horas_esperadas_h: 3
+    supuesto:
+      subida_corte_c_h: "a medir: la evidencia que cita flexibilidad.yaml solo asegura menos de 0,5 °C/h de promedio, en almacenes frigoríficos; no hay dato para cámaras de carne refrigerada"
+      horas_max_corte_h: "igual a las horas que se validarían con la medición; en la planta de referencia el tope es 2 h (equipos.yaml)"
+      horas_esperadas_h: "control: si las cámaras no dan estas horas, el código frena"
+
+  corte_4h:
+    descripcion: "las cámaras tardan 4 h en subir 1 °C con el frío cortado"
+    camaras:
+      subida_corte_c_h: 0.25
+      horas_max_corte_h: 4
+    horas_esperadas_h: 4
+    supuesto:
+      subida_corte_c_h: "a medir: la evidencia que cita flexibilidad.yaml solo asegura menos de 0,5 °C/h de promedio, en almacenes frigoríficos; no hay dato para cámaras de carne refrigerada"
+      horas_max_corte_h: "igual a las horas que se validarían con la medición; en la planta de referencia el tope es 2 h (equipos.yaml)"
+      horas_esperadas_h: "control: si las cámaras no dan estas horas, el código frena"
+
+  corte_5h:
+    descripcion: "las cámaras tardan 5 h en subir 1 °C con el frío cortado"
+    camaras:
+      subida_corte_c_h: 0.2
+      horas_max_corte_h: 5
+    horas_esperadas_h: 5
+    supuesto:
+      subida_corte_c_h: "a medir: la evidencia que cita flexibilidad.yaml solo asegura menos de 0,5 °C/h de promedio, en almacenes frigoríficos; no hay dato para cámaras de carne refrigerada"
+      horas_max_corte_h: "igual a las horas que se validarían con la medición; en la planta de referencia el tope es 2 h (equipos.yaml)"
+      horas_esperadas_h: "control: si las cámaras no dan estas horas, el código frena"
+
+  litio:
+    descripcion: "carretillas con batería de litio: la carga puede esperar"
+    carretillas:
+      horas_max_espera_carga_h: 24
+    supuesto:
+      horas_max_espera_carga_h: "la fuente no da horas de espera; 24 h es el máximo que admite flexibilidad.yaml, y con ese valor el límite lo ponen el turno siguiente (R6) y los precios publicados (R12)"
+    fuente:
+      horas_max_espera_carga_h: "Toyota Material Handling Europe, preguntas frecuentes de baterías de litio, leída el 14 dic 2026, para la condición y no para el número: «Lithium-ion batteries can be recharged at any time and level without affecting battery life.» https://toyota-forklifts.eu/solutions/energy-solutions/lithium-ion-battery-solutions-from-toyota/faq/"
+
+  corte_4h_litio:
+    descripcion: "las cámaras tardan 4 h en subir 1 °C y las carretillas son de litio"
+    camaras:
+      subida_corte_c_h: 0.25
+      horas_max_corte_h: 4
+    horas_esperadas_h: 4
+    carretillas:
+      horas_max_espera_carga_h: 24
+    supuesto:
+      subida_corte_c_h: "a medir: la evidencia que cita flexibilidad.yaml solo asegura menos de 0,5 °C/h de promedio, en almacenes frigoríficos; no hay dato para cámaras de carne refrigerada"
+      horas_max_corte_h: "igual a las horas que se validarían con la medición; en la planta de referencia el tope es 2 h (equipos.yaml)"
+      horas_esperadas_h: "control: si las cámaras no dan estas horas, el código frena"
+      horas_max_espera_carga_h: "la fuente no da horas de espera; 24 h es el máximo que admite flexibilidad.yaml, y con ese valor el límite lo ponen el turno siguiente (R6) y los precios publicados (R12)"
+    fuente:
+      horas_max_espera_carga_h: "Toyota Material Handling Europe, preguntas frecuentes de baterías de litio, leída el 14 dic 2026, para la condición y no para el número: «Lithium-ion batteries can be recharged at any time and level without affecting battery life.» https://toyota-forklifts.eu/solutions/energy-solutions/lithium-ion-battery-solutions-from-toyota/faq/"

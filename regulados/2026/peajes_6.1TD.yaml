@@ -1,0 +1,16 @@
+# Peajes de transporte y distribución, término de energía, 6.1TD, 2026.
+version: 1
+anio: 2026
+tarifa: 6.1TD
+concepto: peaje_energia
+unidad: EUR/kWh
+fuente:
+  documento: "Resolución de la CNMC de 18 de diciembre de 2025"
+  verificado: "verificado en su fuente oficial por Planta, documento fundacional sección 4 (26 nov 2026)"
+valores:
+  P1: 0.026785
+  P2: 0.012281
+  P3: 0.005133
+  P4: 0.002780
+  P5: 0.000120
+  P6: 0.000029

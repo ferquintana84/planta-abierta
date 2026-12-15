@@ -1,0 +1,5 @@
+anthropic==2.4.0
+python-dotenv==1.2.4
+jsonschema==4.26.0
+httpx2==2.16.2
+PyYAML==6.0.4

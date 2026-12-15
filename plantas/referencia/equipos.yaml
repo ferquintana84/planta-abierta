@@ -1,0 +1,190 @@
+# Inventario v1 de la planta de referencia.
+# Cada campo numérico está en "supuesto" (con su nota) o en "fuente", o en los dos.
+# "pendiente" marca lo que falta confirmar.
+version: 1
+
+calibracion:
+  energia_anual_mwh: 2970
+  produccion_anual_t: 4500
+  intensidad_kwh_t: 660             # 660 × 4500 / 1000 = 2970
+  fuente:
+    energia_anual_mwh: "calculada: intensidad_kwh_t × produccion_anual_t / 1000"
+    intensidad_kwh_t: "Nunes y colegas, consumo específico en embutidoras de Portugal"
+    produccion_anual_t: "planta de referencia, documento fundacional 3.9 (ancla: dato público de una empresa del sector, enero 2022)"
+
+frio:
+  fraccion_marcha: 0.60             # vale para todo el frío: cámaras y secaderos
+  supuesto:
+    fraccion_marcha: "inventario v1 de Planta, calibrado contra 3.9"
+
+resto_sin_asignar:
+  perfil: plano
+
+equipos:
+  camara_recepcion_carne:
+    tipo: camara
+    superficie_m2: 160
+    densidad_w_m2: 150
+    potencia_kw: 24.0
+    consigna_c: 1
+    limite_legal_c: 7
+    holgura_c: 1
+    horas_max_corte_h: 2
+    se_mueve: true
+    supuesto:
+      superficie_m2: "inventario v1 de Planta, calibrado contra 3.9"
+      consigna_c: "supuesto de diseño"
+      holgura_c: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+      horas_max_corte_h: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+    fuente:
+      densidad_w_m2: "Vega Calzado, TFG Universidad de Zaragoza 2024, criterio de potencia eléctrica de cámaras; verificado 26 nov 2026"
+      potencia_kw: "calculada: superficie_m2 × densidad_w_m2"
+      limite_legal_c: "AESAN, temperaturas de conservación (aesan.gob.es/seguridad-alimentaria/higiene-alimentos), a partir del Reglamento (CE) 853/2004, para carne de ungulados domésticos (7 °C o menos)."
+    pendiente: [holgura_c, horas_max_corte_h]
+
+  camara_masas:
+    tipo: camara
+    superficie_m2: 80
+    densidad_w_m2: 150
+    potencia_kw: 12.0
+    consigna_c: 2
+    limite_legal_c: 4
+    holgura_c: 1
+    horas_max_corte_h: 2
+    se_mueve: true
+    supuesto:
+      superficie_m2: "inventario v1 de Planta, calibrado contra 3.9"
+      consigna_c: "supuesto de diseño"
+      holgura_c: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+      horas_max_corte_h: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+    fuente:
+      densidad_w_m2: "Vega Calzado, TFG Universidad de Zaragoza 2024, criterio de potencia eléctrica de cámaras; verificado 26 nov 2026"
+      potencia_kw: "calculada: superficie_m2 × densidad_w_m2"
+      limite_legal_c: "AESAN, temperaturas de conservación (aesan.gob.es/seguridad-alimentaria/higiene-alimentos), a partir del Reglamento (CE) 853/2004, para preparados de carne. Aplicado a la cámara de masas por criterio conservador."
+    pendiente: [holgura_c, horas_max_corte_h]
+
+  camara_frescos:
+    tipo: camara
+    superficie_m2: 200
+    densidad_w_m2: 150
+    potencia_kw: 30.0
+    consigna_c: 2
+    limite_legal_c: 4
+    holgura_c: 1
+    horas_max_corte_h: 2
+    se_mueve: true
+    supuesto:
+      superficie_m2: "inventario v1 de Planta, calibrado contra 3.9"
+      consigna_c: "supuesto de diseño"
+      holgura_c: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+      horas_max_corte_h: "pendiente de la inercia de una cámara de refrigerados (documento fundacional 3.6)"
+    fuente:
+      densidad_w_m2: "Vega Calzado, TFG Universidad de Zaragoza 2024, criterio de potencia eléctrica de cámaras; verificado 26 nov 2026"
+      potencia_kw: "calculada: superficie_m2 × densidad_w_m2"
+      limite_legal_c: "AESAN, temperaturas de conservación (aesan.gob.es/seguridad-alimentaria/higiene-alimentos), a partir del Reglamento (CE) 853/2004, para preparados de carne."
+    pendiente: [holgura_c, horas_max_corte_h]
+
+  camara_curados_terminado:
+    tipo: camara
+    superficie_m2: 200
+    densidad_w_m2: 150
+    potencia_kw: 30.0
+    consigna_c: 10
+    limite_legal_c: null            # sin límite legal
+    se_mueve: false
+    supuesto:
+      superficie_m2: "inventario v1 de Planta, calibrado contra 3.9"
+      consigna_c: "supuesto de diseño"
+    fuente:
+      densidad_w_m2: "Vega Calzado, TFG Universidad de Zaragoza 2024, criterio de potencia eléctrica de cámaras; verificado 26 nov 2026"
+      potencia_kw: "calculada: superficie_m2 × densidad_w_m2"
+
+  camara_congelacion:
+    tipo: camara
+    superficie_m2: 100
+    densidad_w_m2: 150
+    potencia_kw: 15.0
+    consigna_c: -25
+    limite_legal_c: null            # sin límite legal verificado
+    se_mueve: false
+    supuesto:
+      superficie_m2: "inventario v1 de Planta, calibrado contra 3.9"
+      consigna_c: "supuesto de diseño"
+    fuente:
+      densidad_w_m2: "Vega Calzado, TFG Universidad de Zaragoza 2024, criterio de potencia eléctrica de cámaras; verificado 26 nov 2026"
+      potencia_kw: "calculada: superficie_m2 × densidad_w_m2"
+
+  secaderos:
+    tipo: secadero
+    cantidad: 20
+    superficie_m2: 45               # por unidad
+    potencia_kw: 8.5                # por unidad; potencia media = 8,5 × fraccion_marcha
+    se_mueve: false                 # no se mueve y no sigue al turno
+    supuesto:
+      cantidad: "inventario v1 de Planta, calibrado contra 3.9"
+      superficie_m2: "sin fuente declarada"
+    fuente:
+      potencia_kw: "Vega Calzado 2024: 8 a 9 kW por secadero de 40 a 48 m2"
+
+  proceso:
+    tipo: proceso
+    juegos: 2                       # dos juegos de máquinas
+    potencia_placa_juego_kw: 71.9   # 2 × 71,9 = 143,8 kW de placa
+    factor_uso: 0.5                 # en las horas de producción del escenario base
+    se_mueve: false
+    supuesto:
+      juegos: "inventario v1 de Planta, calibrado contra 3.9"
+      factor_uso: "sin fuente declarada"
+    fuente:
+      potencia_placa_juego_kw: "Vega Calzado 2024, potencias de placa de un juego de máquinas"
+
+  aire_comprimido:
+    tipo: aire
+    potencia_kw: 30.84
+    intensidad_kwh_t: 5             # energía anual = 5 × produccion_anual_t; el factor de carga lo calcula el código
+    se_mueve: false
+    fuente:
+      potencia_kw: "Vega Calzado 2024: compresor de 30 kW y secador de 0,84 kW"
+      intensidad_kwh_t: "Universidad de Zaragoza, indicador de aire comprimido en la industria alimentaria (5 medio, 2 óptimo)"
+
+  carretillas:
+    tipo: carretillas
+    cantidad: 4
+    consumo_kwh_h: 5.5              # trabajo, por carretilla y hora
+    horas_dia_h: 8                  # por día de producción del escenario base
+    bateria: plomo
+    capacidad_util_kwh: 48
+    cargador_kw: 8                  # potencia tomada de la red
+    rendimiento_carga: 0.85         # energía de red = trabajo / 0,85
+    se_mueve: true                  # llenas al empezar el turno
+    supuesto:
+      cantidad: "sin fuente declarada"
+      consumo_kwh_h: "valor medio elegido dentro del rango de la fuente"
+      horas_dia_h: "sin fuente declarada"
+      capacidad_util_kwh: "sin fuente"
+      cargador_kw: "sin fuente"
+      rendimiento_carga: "sin fuente"
+    fuente:
+      consumo_kwh_h: "Hyster, ciclo VDI, 4,15 a 6,90 kWh/h"
+    pendiente: [capacidad_util_kwh, cargador_kw, rendimiento_carga]
+
+  celda_paletizado:
+    tipo: turno_reposo
+    potencia_turno_kw: 3
+    potencia_reposo_kw: 0.2         # fuera de producción
+    sigue_produccion: true          # la energía en turno se fija con el escenario base
+    se_mueve: false
+    supuesto:
+      potencia_reposo_kw: "sin fuente declarada"
+    fuente:
+      potencia_turno_kw: "FANUC, ficha del M-410iC/185, consumo medio"
+
+  cargas_fijas:
+    tipo: turno_reposo
+    potencia_turno_kw: 18
+    potencia_reposo_kw: 3
+    sigue_produccion: false         # siguen al turno del escenario evaluado
+    se_mueve: false
+    supuesto:
+      potencia_turno_kw: "inventario v1 de Planta, calibrado contra 3.9"
+      potencia_reposo_kw: "inventario v1 de Planta, calibrado contra 3.9"

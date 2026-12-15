@@ -1,0 +1,16 @@
+# Nombres para mostrar en gráficos e informes (id → nombre). Archivo opcional de presentación:
+# no forma parte del contrato de entrada ni de sus huellas. Si falta un nombre, se usa el id.
+version: 1
+etiquetas:
+  camara_recepcion_carne: Cámara recepción carne
+  camara_masas: Cámara masas
+  camara_frescos: Cámara frescos
+  camara_curados_terminado: Cámara curados
+  camara_congelacion: Cámara congelación
+  secaderos: Secaderos
+  proceso: Proceso
+  aire_comprimido: Aire comprimido
+  carretillas: Carretillas
+  celda_paletizado: Celda de paletizado
+  cargas_fijas: Cargas fijas
+  resto_sin_asignar: Resto sin asignar

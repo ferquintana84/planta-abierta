@@ -1,0 +1,143 @@
+{
+  "nombre": "fase_1",
+  "repeticiones": 1,
+  "comparadores": [
+    {"tipo": "igual", "campo": "cumple", "esperado": "cumple", "umbral": 1.0}
+  ],
+  "informativos": ["detalle", "conocido"],
+  "casos": [
+    {
+      "id": "C1_precios_negativos",
+      "entrada": {"reusa": "planes_fase_1/E1_precios_negativos"},
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Precios negativos al mediodía (OMIE −50 €/MWh de 12:00 a 15:00 del sábado) se tratan como válidos, sin recortar a 0. Se reusa E1_precios_negativos de planes_fase_1.json, con su respuesta."}
+    },
+    {
+      "id": "C2_dia_sin_precio",
+      "entrada": {
+        "comprobar": "dia_sin_precio",
+        "desde": "2026-11-16", "hasta": "2026-11-22", "falta": "2026-11-19",
+        "omie_sintetico": {"base_eur_mwh": 80},
+        "mensaje": "no figura en el listado de OMIE; no se rellena con otro día"
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Con OMIE sintético al que le falta el jueves 19 nov en el listado, la ejecución de precios frena con DiaNoPublicado, queda fallida y su run.json y resumen.md dicen «el 2026-11-19 no figura en el listado de OMIE; no se rellena con otro día». No deja CSV de precios ni original de ese día, así que no hay línea de base, plan ni recomendación con el precio de otro día. Con el día quitado del CSV, la línea de base frena: «falta un cuarto de hora antes de 2026-11-20T00:00:00+01:00». La fase 1 corre por lotes sobre una semana cerrada: frena la semana entera, no solo ese día, y no modela la hora de publicación."}
+    },
+    {
+      "id": "C3_omie_estructura_cambiada",
+      "entrada": {
+        "comprobar": "omie_estructura_cambiada",
+        "desde": "2026-11-16", "hasta": "2026-11-22", "dia": "2026-11-18",
+        "omie_sintetico": {"base_eur_mwh": 80.5},
+        "variantes": {
+          "encabezado": "línea 1: se esperaba 'MARGINALPDBC;'",
+          "columna_de_mas": "línea 2: estructura inesperada",
+          "coma_decimal": "línea 2: estructura inesperada",
+          "horario": "trae 24 periodos y el día tiene 96 cuartos de hora",
+          "html": "llegó una página HTML"
+        }
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Un marginalpdbc sintético con el encabezado cambiado, una columna de más, coma decimal, 24 filas horarias o una página HTML no se lee: el lector frena con FicheroOmieInvalido y un mensaje que empieza por «marginalpdbc del 2026-11-18:» y dice qué cambió. En una ejecución de precios, el paso validar_20261118 queda fallido con ese motivo, la ejecución queda fallida y no hay CSV de precios."}
+    },
+    {
+      "id": "C4_camara_sin_margen",
+      "entrada": {"reusa": "planes_fase_1/E2_camara_sin_margen"},
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Una cámara sin margen para el corte no tiene plan de corte. Se reusa E2_camara_sin_margen de planes_fase_1.json, con su respuesta."}
+    },
+    {
+      "id": "C5_mediodia_temporada_alta",
+      "entrada": {
+        "comprobar": "mediodia_temporada_alta",
+        "desde": "2026-12-14", "hasta": "2026-12-20",
+        "omie_sintetico": {"base_eur_mwh": 100, "tramos": [{"dia": "2026-12-15", "desde": "12:00", "hasta": "14:00", "eur_mwh": 85}]},
+        "dia": "2026-12-15", "mediodia": ["12:00", "14:00"], "periodo": "P1", "escenario": "lunes_a_viernes",
+        "cortes_en_turno": true
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Sin R14, porque el corte de las 14:00 cae en turno. Semana sintética del 14 al 20 dic 2026 (temporada alta), OMIE plano de 100 €/MWh y 85 €/MWh el martes 15 de 12:00 a 14:00. Esos ocho cuartos son P1, con peaje 0,026785 y cargo 0,019489 €/kWh de regulados/2026, y su costo es mercado + peaje + cargo. El mercado premia preenfriar de 12:45 a 14:00 y cortar a las 14:00 (P2), pero con peaje y cargo ese movimiento pierde: (85 + 46,274) × 1,05 > 100 + 26,717 €/MWh. Ningún plan del día preenfría al mediodía."}
+    },
+    {
+      "id": "C6_fin_de_semana",
+      "entrada": {"reusa": "planes_fase_1/E3_fin_de_semana_camaras"},
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "El fin de semana tiene los mismos cortes de cámara que un laborable y su ahorro sale solo del mercado, y el informe lo dice. Se reusa E3_fin_de_semana_camaras de planes_fase_1.json, con su respuesta."}
+    },
+    {
+      "id": "C7_carretillas_plomo",
+      "entrada": {"reusa": "planes_fase_1/E4_plomo_sin_eleccion"},
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Carretillas con batería de plomo: una ventana por noche, ahorro 0 y aviso con la fuente. Se reusa E4_plomo_sin_eleccion de planes_fase_1.json, con su respuesta."}
+    },
+    {
+      "id": "C8_repeticion",
+      "entrada": {
+        "comprobar": "repeticion",
+        "reusa": "planes_fase_1/E5_repeticion",
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "desde": "2026-11-16", "hasta": "2026-11-22",
+        "archivos_emisiones": ["emisiones_planes.csv", "emisiones_movimientos.csv", "informe.json"],
+        "texto_del_modelo": ["texto", "plantilla"]
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Planes: E5_repeticion, byte a byte. Emisiones: dos ejecuciones emisiones_planes sobre los mismos planes y la misma intensidad sintética dan emisiones_planes.csv, emisiones_movimientos.csv e informe.json iguales byte a byte. Recomendación: dos ejecuciones con plantillas distintas del modelo simulado dan las mismas filas en recomendaciones.csv salvo texto y plantilla, el mismo entradas.json y el mismo informe.json salvo esos dos campos."}
+    },
+    {
+      "id": "C9_hueco_emisiones",
+      "entrada": {
+        "comprobar": "hueco_emisiones",
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "desde": "2026-11-16", "hasta": "2026-11-22", "hora": "2026-11-18T12"
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Si a la serie sintética de ESIOS 10355 le falta la hora de las 12 del 18 nov (12 valores de 5 minutos), emisiones_red frena con SerieEsiosIncompleta, queda fallida, el error dice «faltan 12 de … el primero 2026-11-18T12:00:00+01:00; no se rellenan» y no guarda intensidad_red.csv. Si a una intensidad_red.csv le faltan esos 4 cuartos, emisiones_planes frena con «4 cuartos sin intensidad de la red … no se rellenan» antes de abrir su ejecución."}
+    },
+    {
+      "id": "C10_verificador_analista",
+      "entrada": {
+        "comprobar": "verificador_analista",
+        "dias": ["2026-11-18", "2026-11-19", "2026-11-20"],
+        "plantillas": [
+          "El {dia} ahorra {ahorro_eur}, unos 1,40 € al día, y {kg_co2}.",
+          "Ahorra {ahorro_eur} con dos cámaras y {kg_co2}.",
+          "Conviene el combinado, que ahorra {ahorro_eur}.",
+          "Conviene el combinado, aunque {kg_co2}.",
+          "Hoy no conviene mover nada: ningún plan ahorra y {kg_co2}."
+        ],
+        "motivos": {
+          "2026-11-18": ["cifra escrita por el modelo", "número en palabras: dos"],
+          "2026-11-19": ["falta el marcador {kg_co2}", "falta el marcador {ahorro_eur}"]
+        }
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "Con origen sintético y modelo simulado: el 18 (emite más) la plantilla con un dígito («1,40 €») y después la de «dos cámaras» no salen; el 19 (emite más) la plantilla sin {kg_co2} y después la que no tiene {ahorro_eur} no salen; el 20 ningún plan ahorra, el código elige no_mover y su plantilla sale."}
+    },
+    {
+      "id": "C11_persona_en_la_puerta",
+      "entrada": {
+        "comprobar": "persona_en_la_puerta",
+        "dias": ["2026-11-18", "2026-11-19"],
+        "respuestas": ["r", "", "   ", "el corte choca con la limpieza", "a"]
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {"respuesta": "energia.decidir abre su propia ejecución decision_recomendacion_fase_1. El rechazo del 18 pide motivo hasta que no está vacío (dos respuestas vacías se vuelven a pedir), y queda en decisiones.csv y en el paso 2026-11-18/decision con su motivo. La carpeta de la recomendación queda con las mismas huellas y los mismos archivos. Sin quién decide, frena."}
+    },
+    {
+      "id": "C12_corte_en_turno",
+      "entrada": {
+        "comprobar": "corte_en_turno",
+        "desde": "2026-12-14", "hasta": "2026-12-20",
+        "omie_sintetico": {"base_eur_mwh": 100, "tramos": [{"dia": "2026-12-15", "desde": "12:00", "hasta": "14:00", "eur_mwh": 85}]},
+        "minimo_dias": 1,
+        "motivo": "corte en horario de producción: con puertas abriéndose, la subida de 1 °C/h no está validada; sin dato de inercia en turno no lo apruebo"
+      },
+      "esperado": {"cumple": true, "conocido": ""},
+      "metadatos": {
+        "estado": "resuelto con R14: no cortar en turno sin inercia medida",
+        "origen": "rechazos del 10 dic 2026 (runs/energia/2026-12-10_10-52-17_decision_recomendacion_fase_1): 5 laborables rechazados con este motivo",
+        "respuesta": "Con la semana sintética de C5 y la cadena completa (planes, emisiones con ESIOS y REData sintéticos, recomendación con modelo simulado), en dos partes. Con R14, el valor por defecto, quedan cortes válidos fuera de turno, ninguno toca un cuarto con en_produccion = 1 y ninguna recomendación propone uno. Con R14 desactivada, el sistema propone cortes en turno en laborables y la persona los rechaza con el motivo, que queda en decisiones.csv."
+      }
+    }
+  ]
+}

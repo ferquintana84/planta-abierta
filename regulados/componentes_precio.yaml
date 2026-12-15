@@ -1,0 +1,12 @@
+# Componentes del precio de la electricidad que la línea de base no incluye.
+# Los incluidos los declara el código (energia/linea_base.py), porque son los que calcula.
+version: 1
+excluidos_pendientes_fase_2:
+  - servicios de ajuste
+  - pagos por capacidad
+  - coeficientes de pérdidas
+excluidos_no_horarios:               # no dependen de la hora
+  - término de potencia
+  - impuesto eléctrico
+  - IVA
+  - margen de la comercializadora

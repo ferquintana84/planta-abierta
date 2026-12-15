@@ -1,0 +1,16 @@
+# Cargos del sistema eléctrico, término de energía, 2026.
+version: 1
+anio: 2026
+tarifa: 6.1TD                       # segmento tarifario asociado a 6.1TD
+concepto: cargo_energia
+unidad: EUR/kWh
+fuente:
+  documento: "Orden TED/1524/2025"
+  verificado: "verificado en su fuente oficial por Planta, documento fundacional sección 4 (26 nov 2026)"
+valores:
+  P1: 0.019489
+  P2: 0.014436
+  P3: 0.007795
+  P4: 0.003898
+  P5: 0.002499
+  P6: 0.001559

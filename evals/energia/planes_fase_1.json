@@ -1,0 +1,69 @@
+{
+  "nombre": "planes_fase_1",
+  "repeticiones": 2,
+  "comparadores": [
+    {"tipo": "igual", "campo": "cumple", "esperado": "cumple", "umbral": 1.0},
+    {"tipo": "variacion_maxima", "campo": "ahorro_eur", "variacion": 0, "umbral": 1.0}
+  ],
+  "informativos": ["detalle", "ahorro_eur"],
+  "casos": [
+    {
+      "id": "E1_precios_negativos",
+      "entrada": {
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "omie_sintetico": {"dia": "2026-11-21", "desde": "12:00", "hasta": "15:00", "eur_mwh": -50},
+        "dia_referencia": "2026-11-22",
+        "cortes_en_turno": true,
+        "comprobar": "precios_negativos"
+      },
+      "esperado": {"cumple": true},
+      "metadatos": {"respuesta": "Sin R14, para comparar días con los mismos cortes posibles. El sábado sintético, todo P6, con OMIE −50 €/MWh de 12:00 a 15:00 (precio total negativo) es un día válido: tiene los mismos cortes de cámara que el domingo, ningún rechazo por precio, y hay movimientos con costo negativo en sus cuartos, sin recortar a 0, cuyo ahorro supera el costo de la v1 en esos cuartos."}
+    },
+    {
+      "id": "E2_camara_sin_margen",
+      "entrada": {
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "flexibilidad": {"camara_masas.subida_corte_c_h": 2.0},
+        "equipo": "camara_masas",
+        "regla": "R3",
+        "aviso": "ningún corte cumple el techo de temperatura",
+        "comprobar": "camara_sin_margen"
+      },
+      "esperado": {"cumple": true},
+      "metadatos": {"respuesta": "Con subida 2,0 °C/h, camara_masas (consigna 2, T_max 3) no tiene ningún corte: 2 + 2 × 1 = 4 > 3. Cero movimientos válidos, los cortes de 1 h o más rechazados por R3, ningún plan la nombra y el aviso lo dice. Las otras cámaras siguen con planes."}
+    },
+    {
+      "id": "E3_fin_de_semana_camaras",
+      "entrada": {
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "dia": "2026-11-21",
+        "dia_laborable": "2026-11-17",
+        "cortes_en_turno": true,
+        "comprobar": "fin_de_semana_camaras"
+      },
+      "esperado": {"cumple": true},
+      "metadatos": {"respuesta": "Sin R14 (con ella, un laborable tiene menos cortes posibles). El fin de semana no amplía las cámaras: el sábado tiene los mismos candidatos, válidos y rechazos que el martes. Todo es P6, así que el ahorro sale solo del mercado: peaje y cargo solo restan la energía de penalización. El informe lo dice."}
+    },
+    {
+      "id": "E4_plomo_sin_eleccion",
+      "entrada": {
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "equipo": "carretillas",
+        "ventanas": 1,
+        "fuente": "EnerSys",
+        "comprobar": "plomo_sin_eleccion"
+      },
+      "esperado": {"cumple": true},
+      "metadatos": {"respuesta": "Con horas_max_espera_carga_h = 0 (plomo), cada noche hay una sola ventana, la de la v1, con ahorro 0 exacto. Ningún plan mueve las carretillas y el aviso lo dice citando la fuente (EnerSys)."}
+    },
+    {
+      "id": "E5_repeticion",
+      "entrada": {
+        "precios": "tests/energia/datos/linea_base/precios_omie",
+        "comprobar": "repeticion"
+      },
+      "esperado": {"cumple": true},
+      "metadatos": {"respuesta": "La misma entrada dos veces da los mismos archivos byte a byte (movimientos.csv, planes.csv, rechazados.csv e informe.json). El run.json no entra, porque calcular() no lo escribe."}
+    }
+  ]
+}

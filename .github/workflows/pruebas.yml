@@ -1,0 +1,35 @@
+# Pruebas sin API en cada push y pull request a main, sin ninguna clave.
+# Solo en el repo público: en cualquier otro (el de desarrollo, una bifurcación) el trabajo se salta.
+name: pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    if: github.repository == 'ferquintana84/planta-abierta'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Dependencias
+        run: python -m pip install -r requirements-dev.txt
+      - name: Pruebas sin API
+        run: python -m pytest -m "not api" -q

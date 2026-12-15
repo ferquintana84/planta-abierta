@@ -1,0 +1,6 @@
+# Criterios de la fase 1 de Planta Abierta. No son datos regulados: son criterios propios del proyecto.
+version: 1
+umbral_valor:
+  umbral_valor_pct: 2               # porcentaje del costo de la semana que una recomendación tiene que ahorrar
+  fuente: "documento fundacional, sección 7.3, decidido el 26 nov 2026"
+  estado: "provisional, criterio propio del proyecto"

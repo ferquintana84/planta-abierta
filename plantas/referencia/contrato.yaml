@@ -1,0 +1,9 @@
+# Contrato de suministro de la planta de referencia.
+version: 1
+tipo: horario                       # indexado al mercado diario
+tarifa: 6.1TD
+tope_resto_sin_asignar: 0.40        # fracción del total anual que el inventario puede dejar sin asignar
+supuesto:
+  tope_resto_sin_asignar: "provisorio"
+fuente:
+  tope_resto_sin_asignar: "provisorio, propuesto por Planta el 27 nov 2026; a revisar con un referente del sector"
