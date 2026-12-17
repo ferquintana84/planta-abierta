@@ -2,8 +2,8 @@
 # lo que ese caso protege. Cada rotura se aplica en una copia temporal del árbol, nunca en el repo; en la copia
 # corre energia.eval_fase_1 y se comprueba que el caso esperado falla. Primero, un control sin rotura:
 # los doce casos tienen que pasar en la copia.
-# No escribe en runs/energia/ del repo, no usa claves ni red. Tabla de resultados en
-# docs/energia/evaluacion_fase_1.md.
+# Deja su ejecución eval_roturas_fase_1 en runs/energia/, con un paso por rotura y roturas.csv; lo que corre en
+# cada copia queda en la copia. No usa claves ni red. Tabla de resultados en docs/energia/evaluacion_fase_1.md.
 # Uso: .venv/bin/python -m energia.eval_roturas [--casos C1 C4 ...]
 import argparse
 import re
@@ -14,7 +14,12 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from core.documentador import Corrida
 from energia.calendario import RAIZ
+from energia.indicadores import tabla_csv
+
+NOMBRE = "eval_roturas_fase_1"
+RUTA_SET = "evals/energia/fase_1.json"
 
 # Lo que no se copia: git, entornos, salidas y el archivo de claves (la evaluación no lo necesita)
 NO_COPIAR = shutil.ignore_patterns(".git", ".venv", "runs", ".env", "__pycache__", ".pytest_cache")
@@ -80,6 +85,10 @@ ROTURAS = [
 ]
 
 
+class ControlFallido(RuntimeError):
+    """La copia sin rotura no pasa los doce casos: las roturas no dirían nada."""
+
+
 def copiar(destino):
     shutil.copytree(RAIZ, destino, ignore=NO_COPIAR)
     return destino
@@ -111,26 +120,45 @@ def correr(rotura=None):
         return evaluar(arbol)
 
 
+def ejecutar(casos):
+    """Control sin rotura y una copia por rotura. Devuelve (carpeta, filas); frena si el control no pasa."""
+    elegidas = [r for r in ROTURAS if r[0] in casos]
+    with Corrida(linea="energia", nombre=NOMBRE, entrada={"set": RUTA_SET, "casos": list(casos)}) as corrida:
+        control = correr()
+        limpio = set(control.values()) == {"pasa"}
+        corrida.registrar("control_sin_rotura", "hecho" if limpio else "fallido", salida=control)
+        if not limpio:
+            raise ControlFallido(f"sin rotura, no pasan todos: {control}")
+        with ThreadPoolExecutor(max_workers=4) as hilos:
+            resultados = list(hilos.map(correr, elegidas))
+        filas = []
+        for n, ((caso, archivo, _, _, que), estados) in enumerate(zip(elegidas, resultados), start=1):
+            fila = {"caso": caso, "que_se_rompe": que, "archivo": archivo, "falla_el_caso": estados[caso] == "falla",
+                    "fallan_ademas": " ".join(c for c, e in estados.items() if e == "falla" and c != caso)}
+            corrida.registrar(f"rotura_{n}_{caso}", "hecho" if fila["falla_el_caso"] else "fallido", salida=fila)
+            filas.append(fila)
+        corrida.guardar("roturas.csv", tabla_csv(filas))
+        corrida.decision(f"{sum(f['falla_el_caso'] for f in filas)} de {len(filas)} roturas hacen fallar su caso; "
+                         f"control sin rotura: pasan los {len(control)} casos")
+        return corrida.carpeta, filas
+
+
 def main(argumentos=None):
     parser = argparse.ArgumentParser(description="La rotura a propósito del set fase_1")
     casos = list(dict.fromkeys(r[0] for r in ROTURAS))
     parser.add_argument("--casos", nargs="+", choices=casos, default=casos)
     args = parser.parse_args(argumentos)
-    elegidas = [r for r in ROTURAS if r[0] in args.casos]
-    control = correr()
-    if set(control.values()) != {"pasa"}:
-        raise SystemExit(f"sin rotura, no pasan todos: {control}")
-    with ThreadPoolExecutor(max_workers=4) as hilos:
-        resultados = list(hilos.map(correr, elegidas))
+    try:
+        carpeta, filas = ejecutar([c for c in casos if c in args.casos])
+    except ControlFallido as error:
+        raise SystemExit(str(error)) from None
     print("| Caso | Qué se rompe | Dónde | Falla el caso | Fallan además |")
     print("|---|---|---|---|---|")
-    ok = True
-    for (caso, archivo, _, _, que), estados in zip(elegidas, resultados):
-        propio = estados[caso] == "falla"
-        ok &= propio
-        otros = ", ".join(c for c, e in estados.items() if e == "falla" and c != caso) or "ninguno"
-        print(f"| {caso} | {que} | `{archivo}` | {'sí' if propio else 'NO'} | {otros} |")
-    return 0 if ok else 1
+    for f in filas:
+        print(f"| {f['caso']} | {f['que_se_rompe']} | `{f['archivo']}` | {'sí' if f['falla_el_caso'] else 'NO'} | "
+              f"{f['fallan_ademas'].replace(' ', ', ') or 'ninguno'} |")
+    print(carpeta)
+    return 0 if all(f["falla_el_caso"] for f in filas) else 1
 
 
 if __name__ == "__main__":

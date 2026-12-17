@@ -1,6 +1,6 @@
 # Gráficos de los Cuadernos 01 y 02
 
-Son borradores de trabajo: tienen que ser correctos, legibles y reproducibles, y la pieza publicada se maqueta aparte, con otra herramienta. Código: `energia/graficos_cuaderno.py`. El sistema visual (paleta, fuentes, formato de números) vive en `energia/estilo_graficos.py`. El Cuaderno 02 está al final.
+Son borradores de trabajo: tienen que ser correctos, legibles y reproducibles, y la pieza publicada se maqueta aparte, con otra herramienta. Código: `energia/graficos_cuaderno.py` y, para las piezas nuevas del Cuaderno 02, `energia/graficos_cuaderno_02b.py`. El sistema visual (paleta, fuentes, formato de números) vive en `energia/estilo_graficos.py`. El Cuaderno 02 está al final.
 
 ## Cuaderno 01
 
@@ -93,3 +93,56 @@ La ejecución `graficos_cuaderno_02` sigue las reglas de arriba y deja dos gráf
 | `red-y-cortes.csv` | día (7) | dia, preenfriamiento, corte, red_preenfriamiento_kg_co2_mwh, red_corte_kg_co2_mwh, ahorro_eur, kg_co2_contra_linea_de_base, aprobado |
 
 Las intensidades de `red-y-cortes.csv` son promedios ponderados por la energía que se mueve en cada cuarto. En `kg_co2_contra_linea_de_base`, un valor positivo es más CO₂ que la línea de base.
+
+## Cuaderno 02, piezas nuevas
+
+```
+.venv/bin/python -m energia.graficos_cuaderno_02b \
+  --sensibilidad runs/energia/2026-12-14_12-54-27_sensibilidad_fase_1 \
+  --recomendacion runs/energia/2026-12-10_10-47-55_recomendacion_fase_1 \
+  --decision runs/energia/2026-12-10_10-52-17_decision_recomendacion_fase_1 \
+  --emisiones-red runs/energia/2026-12-09_18-57-40_emisiones_red \
+  --emisiones-planes runs/energia/2026-12-09_18-59-21_emisiones_planes_fase_1 \
+  --evaluacion runs/energia/2026-12-16_16-10-46_eval_fase_1 \
+  --graficos-02 runs/energia/2026-12-14_17-05-28_graficos_cuaderno_02 \
+  --linea-base-repeticion runs/energia/2026-12-17_11-20-03_linea_base_v1_repeticion \
+  --sensibilidad-previa runs/energia/2026-12-14_12-41-01_sensibilidad_fase_1 \
+  --graficos-02-previa runs/energia/2026-12-14_16-00-47_graficos_cuaderno_02 \
+  --evaluacion-previa runs/energia/2026-12-15_11-42-57_eval_fase_1 \
+  --roturas runs/energia/2026-12-17_11-20-03_eval_roturas_fase_1
+```
+
+La ejecución `graficos_cuaderno_02b` sigue las mismas reglas y no toca las piezas publicadas: comprueba que salen de la misma cadena y que `red-y-cortes.csv` es la misma. Cuenta las pruebas sin API con pytest, sin correrlas, para la cifra de `arquitectura`.
+
+| Pieza | Tipo | Qué muestra | Dorado |
+|---|---|---|---|
+| `embudo-de-restricciones` | gráfico | cuántos cortes de las cámaras quedan después de cada restricción | los que ahorran |
+| `mapa-de-cortes` | gráfico | el ahorro de cada hora de inicio posible, por día | los inicios que no tocan el turno |
+| `precio-y-red` | gráfico | precio e intensidad de la red, del preenfriamiento al corte, por día | los días en que el plan emite más |
+| `arquitectura` | diagrama | las partes del sistema en la fase 1 | la fase 4, por venir |
+| `herramientas-por-fase` | diagrama | dónde entra cada herramienta | la fase 4 |
+| `flujo-fase-1` | diagrama | quién hace cada paso de un día | la persona |
+| `verificador` | diagrama | qué controla el código en la línea del modelo | el día que sale sin recomendación |
+| `evaluacion-y-roturas` | tabla | los doce casos y las trece roturas | no lleva |
+| `anatomia-de-la-ejecucion` | tabla | qué deja guardado una semana de recomendaciones | no lleva |
+| `herramientas` | tabla | qué herramienta se usa, cuál se evaluó y cuándo entraría | no lleva |
+| `reproducibilidad` | tabla | qué se corrió dos veces y qué salió igual | no lleva |
+
+- **Cada gráfico** deja sus dos SVG, el CSV y el pie. **Cada diagrama,** los dos SVG y el pie. **Cada tabla,** el CSV y el pie; los nombres visibles de sus columnas están en `informe.json`.
+- **`arquitectura` y `herramientas-por-fase` son una sola idea en dos piezas:** juntas no entraban en 900 de alto en celular.
+- **En el embudo, cada candidato cuenta en la primera regla que no cumple** (R1, R3 o R4, R5, R14). El reparto depende de ese orden; el total que queda, no.
+- **Un inicio del mapa es una hora de comienzo válida para las tres cámaras a la vez.** Toca el turno si algún cuarto del corte cae en horario de producción.
+- **Los textos de `herramientas` son de Planta,** verificados en sus fuentes. El código comprueba solo lo que dicen del repo: una llamada por día, el SDK, el modelo, el tope y las versiones de Python.
+- **Cajas y flechas.** `caja()` y `flecha()` están en `estilo_graficos.py`. `choques` exige que el texto quede entero adentro o entero afuera de una caja, con aire, que dos cajas no se pisen y que ninguna flecha entre en una.
+
+Frena, además, si deja de cumplirse alguna afirmación de un pie: las cuentas del embudo contra los planes y la sensibilidad, «tres de cada cuatro», «casi todos», que los días con la red más limpia en el corte sean justo los que emiten más, «al primer intento», los cuatro rechazos de la evaluación, las trece roturas o la igualdad byte a byte de cada repetición.
+
+| Archivo | Una fila por | Columnas |
+|---|---|---|
+| `embudo-de-restricciones.csv` | paso (6) | paso, reglas, descarta, quedan |
+| `mapa-de-cortes.csv` | día y hora de inicio válida (616) | dia, inicio, ahorro_eur, ahorra, toca_el_turno |
+| `precio-y-red.csv` | día (7) | dia, precio_preenfriamiento_eur_mwh, precio_corte_eur_mwh, red_preenfriamiento_kg_co2_mwh, red_corte_kg_co2_mwh, emite_mas |
+| `evaluacion-y-roturas.csv` | rotura (13) | caso, que_comprueba, que_rompi, que_mas_fallo |
+| `anatomia-de-la-ejecucion.csv` | parte (8) | parte, quien, cuanto, que_queda |
+| `herramientas.csv` | herramienta (6) | herramienta, que_resuelve, en_la_fase_1, cuando_entraria |
+| `reproducibilidad.csv` | repetición (4) | que_se_repitio, primera, segunda, resultado, salvedad |

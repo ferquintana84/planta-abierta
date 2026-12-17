@@ -50,7 +50,7 @@ Un caso que no falla cuando se rompe lo que protege no protege nada. Para cada c
 .venv/bin/python -m energia.eval_roturas
 ```
 
-Tarda unos 25 s. No usa claves ni red, y no escribe en `runs/energia/` del repo. Copia el árbol de trabajo tal como está, también lo que no tiene commit, sin `.git`, `.venv`, `runs/` ni el archivo de claves. Sale con error si algún caso no falla con su rotura.
+Tarda unos 30 s. No usa claves ni red. Deja su ejecución `eval_roturas_fase_1` en `runs/energia/`: `roturas.csv` con la tabla, un paso por el control y otro por cada rotura, y la versión del código. Lo que corre dentro de cada copia queda en la copia. Copia el árbol de trabajo tal como está, también lo que no tiene commit, sin `.git`, `.venv`, `runs/` ni el archivo de claves. Sale con error si el control no pasa o si algún caso no falla con su rotura.
 
 Resultado del 15 dic 2026, con Python 3.14:
 
@@ -85,4 +85,4 @@ C2 alcanza para la fase 1: nunca se recomienda con el precio de otro día. Hoy, 
 
 ## Pruebas
 
-`tests/energia/test_eval_fase_1.py` valida el set y corre los casos propios (C2, C3, C5 y C8 a C12) con la misma función. C1, C4, C6 y C7 ya se corren en `tests/energia/test_planes.py`. `tests/energia/test_eval_roturas.py` comprueba que la tabla de roturas sigue aplicando: al menos una por caso, y cada texto a romper una sola vez en su archivo.
+`tests/energia/test_eval_fase_1.py` valida el set y corre los casos propios (C2, C3, C5 y C8 a C12) con la misma función. C1, C4, C6 y C7 ya se corren en `tests/energia/test_planes.py`. `tests/energia/test_eval_roturas.py` comprueba que la tabla de roturas sigue aplicando: al menos una por caso, y cada texto a romper una sola vez en su archivo. También que la ejecución guarda su tabla y que sale con error cuando corresponde, con los resultados simulados.

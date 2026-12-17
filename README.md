@@ -91,7 +91,7 @@ Lo que sigue, según la [página del proyecto](https://fernandoquintanaaguero.co
 - Despliegue en la planta: el sistema corre dentro de la planta, sin que salgan datos de operación.
 - Revisión externa: un profesional del sector revisa el método antes de publicar la producción.
 
-La fase 0 está contada en el [Cuaderno 01, «La hora barata no es la del mercado»](https://fernandoquintanaaguero.com/proyectos/laboratorio/planta-abierta/cuadernos/01-la-hora-barata-no-es-la-del-mercado/).
+La fase 0 está contada en el [Cuaderno 01, «La hora barata no es la del mercado»](https://fernandoquintanaaguero.com/proyectos/laboratorio/planta-abierta/cuadernos/01-la-hora-barata-no-es-la-del-mercado/). La fase 1, en el [Cuaderno 02, «Cuánto aguanta una cámara sin frío»](https://fernandoquintanaaguero.com/proyectos/laboratorio/planta-abierta/cuadernos/02-cuanto-aguanta-una-camara-sin-frio/).
 
 ## Empezar
 
@@ -105,7 +105,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -m "not api" -q
 ```
 
-Las pruebas no necesitan claves ni red. En un clon recién hecho pasan 509 y se saltan 5, que leen ejecuciones reales de `runs/` (fuera de git); las 4 marcadas `api` llaman al modelo y quedan fuera.
+Las pruebas no necesitan claves ni red. En un clon recién hecho pasan 559 y se saltan 6, que leen ejecuciones reales de `runs/` (fuera de git); las 4 marcadas `api` llaman al modelo y quedan fuera.
 
 Claves. Copiá `.env.example` a `.env` y cargá ahí las que vayas a usar:
 
@@ -174,7 +174,7 @@ Resultado en la ejecución del 14 dic 2026 (`runs/energia/2026-12-14_11-57-36_ev
 | C11 | el rechazo exige motivo y queda registrado | pasa |
 | C12 | con R14 no se propone un corte en turno; sin R14, la persona lo rechaza | pasa |
 
-Cada caso se rompió a propósito: un cambio mínimo en el código, en una copia temporal del árbol, hace fallar justo ese caso, y falla en los doce (`.venv/bin/python -m energia.eval_roturas`; tabla en [`docs/energia/evaluacion_fase_1.md`](docs/energia/evaluacion_fase_1.md#la-rotura-a-propósito)).
+Los doce casos se rompieron a propósito: son trece roturas, una o dos por caso, cada una un cambio mínimo en el código, en una copia temporal del árbol, y cada una hace fallar su propio caso (`.venv/bin/python -m energia.eval_roturas`; tabla en [`docs/energia/evaluacion_fase_1.md`](docs/energia/evaluacion_fase_1.md#la-rotura-a-propósito)).
 
 ## Limitaciones
 
