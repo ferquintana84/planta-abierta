@@ -119,8 +119,17 @@ def test_pieza(datos, nombre):
 
 
 def test_una_caja_dorada_va_debajo_de_su_texto(datos):
-    svg = PIEZAS["flujo"](datos)["escritorio"]
+    flujo, verificador = PIEZAS["flujo"](datos), PIEZAS["verificador"](datos)
+    svg = flujo["escritorio"]
     assert svg.index(PALETA["dorado"]) < svg.index("Aprueba o rechaza")
+    # el pie nombra lo dorado, y frena si la caja dorada de un SVG es otra o si el pie deja de nombrarla
+    assert flujo["pie"].endswith("En dorado, la persona que decide.")
+    assert verificador["pie"].endswith("En dorado, el día que sale sin recomendación.")
+    for formato in ("escritorio", "celular"):
+        with pytest.raises(g.GraficosInvalidos, match=f"en {formato}, la caja dorada"):
+            b._con_dorado({**flujo, formato: verificador[formato]}, "persona")
+    with pytest.raises(g.GraficosInvalidos, match="el pie termina diciendo"):
+        b._con_dorado({**flujo, "pie": "La persona decide."}, "persona")
 
 
 # --- frenos: un pie que los datos dejan de cumplir no se publica ------------------------

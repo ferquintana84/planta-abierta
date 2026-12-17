@@ -135,7 +135,7 @@ La ejecución `graficos_cuaderno_02b` sigue las mismas reglas y no toca las piez
 - **Los textos de `herramientas` son de Planta,** verificados en sus fuentes. El código comprueba solo lo que dicen del repo: una llamada por día, el SDK, el modelo, el tope y las versiones de Python.
 - **Cajas y flechas.** `caja()` y `flecha()` están en `estilo_graficos.py`. `choques` exige que el texto quede entero adentro o entero afuera de una caja, con aire, que dos cajas no se pisen y que ninguna flecha entre en una.
 
-Frena, además, si deja de cumplirse alguna afirmación de un pie: las cuentas del embudo contra los planes y la sensibilidad, «tres de cada cuatro», «casi todos», que los días con la red más limpia en el corte sean justo los que emiten más, «al primer intento», los cuatro rechazos de la evaluación, las trece roturas o la igualdad byte a byte de cada repetición.
+Frena, además, si deja de cumplirse alguna afirmación de un pie: las cuentas del embudo contra los planes y la sensibilidad, «tres de cada cuatro», «casi todos», que los días con la red más limpia en el corte sean justo los que emiten más, «al primer intento», los cuatro rechazos de la evaluación, las trece roturas o la igualdad byte a byte de cada repetición. En `flujo-fase-1` y `verificador`, el pie termina diciendo qué es lo dorado, y frena si la caja dorada de alguno de los dos SVG es otra.
 
 | Archivo | Una fila por | Columnas |
 |---|---|---|

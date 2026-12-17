@@ -10,6 +10,7 @@ import json
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -115,6 +116,25 @@ class Lienzo:
 
 def _dos_formatos(dibujar):
     return {"escritorio": dibujar("escritorio"), "celular": dibujar("celular")}
+
+
+def _texto_dorado(svg):
+    """Lo que dice la única caja dorada de un diagrama: su rótulo y sus frases, en minúsculas."""
+    raiz = ET.fromstring(svg)
+    cajas = [e for g_ in raiz if g_.get("fill") == PALETA["dorado"] for e in g_]
+    _exigir(len(cajas) == 1 and cajas[0].get("data-caja") is not None, "el diagrama tiene una sola caja dorada")
+    x, y, ancho, alto = (float(cajas[0].get(k)) for k in ("x", "y", "width", "height"))
+    return " ".join(e.text for e in raiz if e.tag.endswith("}text")
+                    and x <= float(e.get("x")) <= x + ancho and y <= float(e.get("y")) <= y + alto).lower()
+
+
+def _con_dorado(pieza, clave):
+    """La misma pieza, si el pie termina diciendo qué es lo dorado y la caja dorada de cada SVG es esa."""
+    final = pieza["pie"].rsplit(". ", 1)[-1]
+    _exigir(final.startswith("En dorado, ") and clave in final, f"el pie termina diciendo qué es lo dorado ({clave})")
+    for formato in ("escritorio", "celular"):
+        _exigir(clave in _texto_dorado(pieza[formato]), f"en {formato}, la caja dorada es la que nombra el pie ({clave})")
+    return pieza
 
 
 # --- 1. embudo-de-restricciones -------------------------------------------------
@@ -394,7 +414,8 @@ def flujo(filas_planes, informe_planes, recomendaciones, decisiones, pasos):
             "el motivo volvió como restricción y como caso de evaluación")
     cifras = {"planes": str(n_planes), "lineas": str(len(salen)), "aprobados": str(si), "rechazados": str(no)}
     pie = ("El flujo de un día en la fase 1: el código arma los planes, elige y verifica; el modelo solo escribe la línea, "
-           "sin cifras; la persona decide, y su motivo vuelve al sistema como restricción y como caso de evaluación.")
+           "sin cifras; la persona decide, y su motivo vuelve al sistema como restricción y como caso de evaluación. En "
+           "dorado, la persona que decide.")
     titulo = "El flujo de un día en la fase 1: quién hace cada paso"
     desc = (f"De arriba abajo: datos abiertos; el código arma {n_planes} planes en la semana y elige uno por día; el modelo "
             f"escribe la línea sin cifras; el código la verifica, {len(salen)} de {len(salen)} al primer intento; la persona, "
@@ -441,7 +462,7 @@ def flujo(filas_planes, informe_planes, recomendaciones, decisiones, pasos):
             y = s.nota(y + s.T * 0.5, "El motivo del rechazo vuelve como regla y como caso de evaluación.") - s.T * 0.3
         return s.cerrar(y, "flujo-fase-1")
 
-    return {**_dos_formatos(svg), "pie": pie, "cifras": cifras}
+    return _con_dorado({**_dos_formatos(svg), "pie": pie, "cifras": cifras}, "persona")
 
 
 VUELVE = ("Vuelve como restricción, la catorce: no cortar en turno.", "Y como caso de evaluación, el doce.")
@@ -478,7 +499,8 @@ def verificador(informe_eval, recomendaciones, pasos):
     cifras = {}
     pie = ("Qué revisa el código antes de que una línea llegue a la persona. En la semana pasaron las siete al primer "
            "intento: los cuatro rechazos del dibujo salen de la evaluación, con un modelo simulado. El control es de cifras "
-           "y marcadores, no del resto de la prosa: una línea que nombrara mal una cámara pasaría.")
+           "y marcadores, no del resto de la prosa: una línea que nombrara mal una cámara pasaría. En dorado, el día que "
+           "sale sin recomendación.")
     titulo = "Qué controla el verificador y qué pasa con cada resultado"
     desc = ("La plantilla del modelo pasa por cuatro controles. Rechazos de la evaluación, con un modelo simulado: un dígito "
             f"({cifra}), un número en palabras ({palabra}) y la falta de cada uno de los dos marcadores obligatorios cuando el "
@@ -535,7 +557,7 @@ def verificador(informe_eval, recomendaciones, pasos):
             y = s.bloque(x, y, ancho, rotulo, [frase], oro=oro) + 12
         return s.cerrar(y + 8, "verificador")
 
-    return {**_dos_formatos(svg), "pie": pie, "cifras": cifras}
+    return _con_dorado({**_dos_formatos(svg), "pie": pie, "cifras": cifras}, "sin recomendación")
 
 
 # --- 9. arquitectura-y-herramientas: dos diagramas ------------------------------
